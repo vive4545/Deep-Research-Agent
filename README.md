@@ -243,3 +243,9 @@ tests/test_core.py         # offline plumbing tests
 - **LLM-judge eval** — richer scoring than substring recall, plus citation-
   faithfulness checks (does each [n] actually support its claim?).
 - **Multi-agent** — a dedicated critic agent separate from the inline reflector.
+
+---
+
+## License
+
+Released under the [MIT License](LICENSE).
