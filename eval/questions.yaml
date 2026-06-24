@@ -1,0 +1,50 @@
+# Evaluation set for the Deep Research Agent.
+#
+# Each item has a question and a list of `key_facts`: substrings (case-insensitive)
+# that a correct, grounded answer should contain. Scoring is recall over key_facts
+# — deliberately simple and transparent, since the point is to MEASURE a
+# non-deterministic system, not to build a perfect grader. `any_of` groups accept
+# any one of several phrasings.
+#
+# These are answerable from the local corpus (ingest/docs), so the eval runs
+# without web access.
+
+- id: react-vs-pae
+  question: >-
+    Compare the tradeoffs between ReAct and Plan-and-Execute agent
+    architectures, and when each fails.
+  key_facts:
+    - any_of: ["interleav", "reasoning and acting", "thought"]   # ReAct interleaves reasoning+acting
+    - any_of: ["plan", "decompos"]                                # PAE plans/decomposes upfront
+    - any_of: ["loop", "stuck", "repeat"]                         # ReAct failure: looping
+    - any_of: ["rigid", "adapt", "re-plan", "replan"]             # PAE failure: rigidity / re-planning
+    - any_of: ["long-horizon", "long horizon", "fewer", "efficien"]  # PAE efficiency/horizon
+
+- id: reflection-agent-vs-pipeline
+  question: What makes a system an agent rather than a pipeline?
+  key_facts:
+    - any_of: ["reflect", "self-evaluat", "sufficien", "self-correct"]
+    - any_of: ["decide", "decision", "judg"]
+    - any_of: ["gap", "enough", "next"]
+
+- id: agent-failure-modes
+  question: What are the main failure modes of LLM-based research agents and how do you mitigate them?
+  key_facts:
+    - any_of: ["loop", "non-termination", "infinite"]
+    - any_of: ["hallucinat", "citation"]
+    - any_of: ["cost", "budget", "iteration"]
+    - any_of: ["premature", "overconfiden", "over-confiden", "stopping"]
+
+- id: reflexion
+  question: What is Reflexion and how does it improve agent reliability?
+  key_facts:
+    - any_of: ["reflexion", "verbal", "self-feedback", "reflection"]
+    - any_of: ["memory", "episodic", "next attempt", "trial"]
+    - any_of: ["failure", "learn from"]
+
+- id: cost-controls
+  question: How do you control the cost of an agentic loop?
+  key_facts:
+    - any_of: ["iteration budget", "max iteration", "budget", "cap"]
+    - any_of: ["early stop", "confidence", "stopping"]
+    - any_of: ["cach", "cheaper model", "effort", "token"]

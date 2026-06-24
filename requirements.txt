@@ -1,0 +1,21 @@
+# Core — all pure-wheel deps that install cleanly everywhere (incl. Python 3.13
+# on Intel macOS, where torch/onnxruntime wheels are unavailable).
+
+anthropic>=0.49.0          # Claude API (planner / reflector / synthesizer)
+python-dotenv>=1.0.0        # load .env
+
+# RAG stack — local, free, no per-call cost, no heavy ML wheels.
+# vector_retrieve uses TF-IDF embeddings + cosine similarity (implemented in
+# src/vectorstore.py). The embedding backend is pluggable — see
+# requirements-optional.txt to upgrade to sentence-transformers where supported.
+scikit-learn>=1.5.0
+numpy>=1.26.0
+
+# Tools
+tavily-python>=0.5.0       # web_search tool
+trafilatura>=1.9.0         # read_document tool (clean article extraction)
+requests>=2.31.0           # fallback fetch
+
+# UX / eval
+rich>=13.7.0               # pretty reasoning-trace output in the CLI
+pyyaml>=6.0                # eval question set

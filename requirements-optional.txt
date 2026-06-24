@@ -1,0 +1,9 @@
+# Optional: upgrade the vector_retrieve embedding backend from TF-IDF to true
+# semantic embeddings (sentence-transformers). Requires a working torch wheel
+# for your platform — NOT available on Python 3.13 + Intel macOS, fine on most
+# Linux / Apple-Silicon / Python 3.11-3.12 setups.
+#
+#   pip install -r requirements-optional.txt
+#   DRA_EMBED_BACKEND=sbert python -m ingest.ingest     # rebuild with embeddings
+#
+sentence-transformers>=3.0.0
